@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<style>
+:root{--bg:#e9eceb;--ink:#1c2422;--soft:#56625e;--line:#c3cac7;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#161b1a;--ink:#dfe5e2;--soft:#94a19c;--line:#343d3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.7 "Iowan Old Style","Palatino Linotype",Palatino,serif}
+.page{max-width:40rem;margin:0 auto;padding:clamp(2.5rem,9vw,7rem) 1.5rem 3rem}
+h1{font-weight:400;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.1;margin:0 0 .6rem;text-wrap:balance}
+h2{font-weight:400;font-size:1.5rem;margin:3.5rem 0 1rem}
+.lead,.date,footer{color:var(--soft)}
+.lead{margin:0 0 3rem;font-size:1.2rem}
+p{margin:0 0 1.4rem;text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img{display:block;max-width:100%;height:auto;margin:2.5rem 0}
+.posts{list-style:none;margin:0;padding:0}
+.posts li{border-top:1px solid var(--line);padding:.9rem 0;display:flex;justify-content:space-between;gap:1.5rem}
+.date{white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1.2rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<main class="page">
+{{ content }}
+<footer>© {{ site.time | date: "%Y" }} Nomelif. All rights reserved.</footer>
+</main>
+</body>
+</html>
